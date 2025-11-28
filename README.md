@@ -5,7 +5,6 @@
 * [PostgreSQL](https://www.postgresql.org/download/)
     * Ein PostgreSQL User mit superuser Rechten (um die Datenbank zu droppen/erstellen)
     * **Keine existierende PostgreSQL Datenbank mit dem Namen "ministerium"! Sonst wird sie beim Laufen von `schema.sql` gedroppt!**
-    * **Kein existierender PostgreSQL User mit dem Namen "ministerium"! Sonst wird er beim Laufen von `schema.sql` gedroppt!**
 
 # Anleitung
 ## Generation der Datenbank

@@ -259,7 +259,3 @@ values
 (42, 94, 4, 6, start, ende)
 ;
 end $$;
-
-drop user if exists ministerium;
-create user ministerium with password '123';
-grant select on all tables in schema public to ministerium;
