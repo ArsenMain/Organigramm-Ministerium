@@ -1,12 +1,15 @@
 import { Client } from 'pg'
 import * as fs from 'fs';
 import { exec } from 'child_process';
+import { loadEnvFile } from 'process';
+
+loadEnvFile();
 
 const client = new Client({
-    user: 'ministerium',
-    port: process.argv[3],
-    password: '123',
-    host: process.argv[2],
+    user: process.env.DBUSER,
+    port: process.env.PORT,
+    password: process.env.PASSWD,
+    host: process.env.HOST,
     database: 'ministerium'
 })
  
