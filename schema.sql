@@ -1,0 +1,265 @@
+drop database if exists ministerium;
+create database ministerium;
+\c ministerium;
+
+create table sektionen (
+	s_id int primary key,
+	s_name varchar(100),
+	s_chef_abteilung_id int references sektionen (s_id)
+);
+
+create table rollen (
+	r_id int primary key,
+	r_name varchar(100),
+	r_chef_id int references rollen (r_id)
+);
+
+create table personen (
+	p_id int primary key,
+	p_firstname varchar(100),
+	p_lastname varchar(100)
+);
+
+create table personen_rollen_sektionen (
+	pr_id int primary key,
+	pr_p_id int references personen (p_id),
+	pr_r_id int references rollen (r_id),
+	pr_s_id int references sektionen (s_id),
+	von date,
+	bis date
+);
+
+insert into sektionen (s_id, s_name, s_chef_abteilung_id)
+values
+(1, 'Bildungsminister', 1),
+(2, 'Kabinett des Bildungsministers', 1),
+(3, 'Generalsekretär', 1),
+(4, 'GS/1 Kommunikation', 3),
+(5, 'GS/2 Campaigning', 3),
+(6, 'GS/3 Projekt- und Prozessmanagement', 3),
+(7, 'Interne Revision', 1),
+(8, 'Präsidialagenden und Digitalisierung', 3),
+(9, 'Präs/1 Risikomanagement', 8),
+(10, 'Präs/2 Budgetangelegenheiten', 8),
+(11, 'Präs/3 Facility-Management', 8),
+(12, 'Präs/4 Bau- und Sanierungsangelegenheiten für Schulen', 8),
+(13, 'Präs/A Personal und Recht', 8),
+(14, 'Präs/5 Personalangelegenheiten', 13),
+(15, 'Präs/6 Verbindungsdienste', 13),
+(16, 'Präs/7 Vertrags- und Vergaberecht', 13),
+(17, 'Präs/8 Personal- und Organisationsentwicklung', 13),
+(18, 'Präs/B IT, Digitalisierung und Medien', 8),
+(19, 'Präs/9 IT-Services', 18),
+(20, 'Präs/10 IT-Verwaltungsapplikationen', 18),
+(21, 'Präs/11 IT-Infrastruktur für Schulen', 18),
+(22, 'Präs/12 Bildungsmedien', 18),
+(23, 'Präs/13 IT-Didaktik', 18),
+(24, 'Allgemein- und Berufsbildung', 3),
+(25, 'I/A Allgemein bildende Schulen', 24),
+(26, 'I/1 Sprachliche Bildung', 25),
+(27, 'I/2 Allgemein bildende Pflichtschulen', 25),
+(28, 'I/3 Allgemein bildende höhere Schulen', 25),
+(29, 'I/4 Schulpsychiologie', 25),
+(30, 'I/B Berufsbildende Schulen', 24),
+(31, 'I/5 Grundsatzfragen Berufsbildung', 30),
+(32, 'I/6 Schulversuche und Unterrichtsentwicklung', 30),
+(33, 'I/7 Berufsschulen', 30),
+(34, 'I/8 Technische, gewerbliche und land- und forstwirtschaftliche höhere Schulen', 30),
+(35, 'I/9 Kaufmännische und humanberufliche Schulen', 30),
+(36, 'I/C Koordinierung ESF', 24),
+(37, 'I/10 Grundsatzabteilung', 36),
+(38, 'I/11 Schulsport', 36),
+(39, 'I/12 Kunst, Kultur und Kreativität an Schulen', 36),
+(40, 'Personalentwicklung', 3),
+(41, 'II/A Personalcontrolling, Legistik und Schulrecht', 40),
+(42, 'II/1 Personalplan- und Budgetangelegenheiten für das Bundespersonal', 41),
+(43, 'II/2 Personalplan- und Budgetangelegenheiten für Landeslehrpersonen', 41),
+(44, 'II/3 Koordination und Legistik', 41),
+(45, 'II/4 Schulrechtsvorzug', 41),
+(46, 'II/5 Dienst- und besoldungsrechtliche Legistik', 41),
+(47, 'II/B Steuerung von Pädagogischen Hochschulen', 40),
+(48, 'II/6 Steuerung und Digitalisierung der Pädagogischen Hochschulen', 47),
+(49, 'II/7 Pädagog/innenausbildung', 47),
+(50, 'II/8 Personalentwicklung von Pädagog/innen', 47),
+(51, 'II/9 Aus-, Fort- und Weiterbildung Elementarpädagog/innen', 47),
+(52, 'II/10 Sachaufwand Pädagogische Hochschulen', 47),
+(53, 'II/C Personalmanagement für den nachgeordneten Bereich', 40),
+(54, 'II/11 Personalangelegenheiten des Verwaltungspersonals', 53),
+(55, 'II/12 Grundsätzliche Personalangelegenheiten des lehrenden Personals', 53),
+(56, 'II/13 Personalvollzug des lehrenden Personals', 53),
+(57, 'II/14 HR Strategie', 53),
+(58, 'Bildungsentwicklung und Bildungsmonitoring', 3),
+(59, 'III/1 EU-Bildungszusammenarbeit', 58),
+(60, 'III/2 Rechtliche EU-Angelegenheiten', 58),
+(61, 'III/3 Bildungsentwicklung', 58),
+(62, 'III/4 Bildungsstatistik', 58),
+(63, 'III/5 Qualitätsentwicklung', 58),
+(64, 'III/6 Standardisierte kompetenzorientierte Reifeprüfung', 58),
+(65, 'III/7 Externe Evaluation von Schulen', 58),
+(66, 'III/8 Bilaterale internationale Angelegenheiten', 58)
+;
+
+insert into rollen (r_id, r_name, r_chef_id)
+values
+(1, 'Bundesminister für Bildung', 1),
+(2, 'Sektionsleiter', 2),
+(3, 'Sektionsstellvertreter', 2),
+(4, 'Mitarbeiter/innen', 2)
+;
+
+insert into personen (p_id, p_firstname, p_lastname)
+values
+(1, 'Martin', 'Netzer'),
+(2, 'Rebecca', 'Prager'),
+(3, 'Armin', 'Wabl'),
+(4, 'Reinhold', 'Weratschnig'),
+(5, 'Lothar', 'Hahn'),
+(6, 'Florian', 'Novotny'),
+(7, 'Serap', 'Ali Arap'),
+(8, 'Sarah', 'Mick'),
+(9, 'Peter', 'Schweinberger'),
+(10, 'Nadine', 'Urlesberger'),
+(11, 'Sandra', 'Rauscher'),
+(12, 'Franz', 'Friedrich'),
+(13, 'Anna-Maria', 'Gruber'),
+(14, 'Eveline', 'Trondl'),
+(15, 'Elisabeth', 'Volek'),
+(16, 'Michele', 'Wiederkom'),
+(17, 'Gustav', 'Fuchs'),
+(18, 'Silvia', 'Caganek'),
+(19, 'Manuela', 'Eder'),
+(20, 'Birgit', 'Gratzl'),
+(21, 'Martina', 'Horvath-Luckerbauer'),
+(22, 'Karina', 'Roderer'),
+(23, 'Heinrich', 'Viehauser'),
+(24, 'Marialuise', 'Poiger'),
+(25, 'Patrick', 'Mayerhofer'),
+(26, 'Gerhard', 'Kosian'),
+(27, 'Marina', 'Stevanovic'),
+(28, 'Hans-Peter', 'Weber'),
+(29, 'Gabriele', 'Kahrer'),
+(30, 'Gerhard', 'Schönthaller'),
+(31, 'Martin', 'Wagner'),
+(32, 'Harald', 'Holzmann'),
+(33, 'Maximilian', 'Göpfrich'),
+(34, 'Michael', 'Hausladen'),
+(35, 'Gernot', 'Grabner'),
+(36, 'Thomas', 'Ipser'),
+(37, 'Christian', 'Martinek'),
+(38, 'Dominic', 'Weninger'),
+(39, 'Josef', 'Schleinzer'),
+(40, 'Burin', 'Ahmeti'),
+(41, 'Bernd', 'Dorner'),
+(42, 'Hans', 'Uxa'),
+(43, 'Beate', 'Kainz'),
+(44, 'Karin', 'Pfalzer'),
+(45, 'Johann', 'Faltner'),
+(46, 'Hannes', 'Konrad'),
+(47, 'Radisav', 'Lukic'),
+(48, 'Vjekoslav', 'Rados'),
+(49, 'Peter', 'Dietl'),
+(50, 'Martina', 'Oberhauser'),
+(51, 'Lejla', 'Alagic'),
+(52, 'Daniel', 'Bugnar'),
+(53, 'Thomas', 'Nausch'),
+(54, 'Gabriele', 'Popek'),
+(55, 'Anja', 'Weinwurm'),
+(56, 'Renate', 'Wiesinger'),
+(57, 'Bahar', 'Sarikaya'),
+(58, 'Franz', 'Fink'),
+(59, 'Karin', 'Klenner'),
+(60, 'Thomas', 'Mühleder'),
+(61, 'Simone', 'Hoffman'),
+(62, 'Harald', 'Vegh'),
+(63, 'Andrea', 'Lauritsch'),
+(64, 'Caroline', 'Novak'),
+(65, 'Sabine', 'Serafini'),
+(66, 'Irmgard', 'Freisling'),
+(67, 'Peter', 'Csizmazia'),
+(68, 'Karin', 'Schüller'),
+(69, 'Andrea', 'Tonzer'),
+(70, 'Barbara', 'Eichinger'),
+(71, 'Stephanie', 'Smutny'),
+(72, 'Ines', 'Gludovatz'),
+(73, 'Nathalie', 'Kremnitzer'),
+(74, 'Judith', 'Leon'),
+(75, 'Verena', 'Moser'),
+(76, 'Lilian', 'Müllner'),
+(77, 'Bernadette', 'Ullram'),
+(78, 'Carlo', 'Uxa'),
+(79, 'Susanne', 'Widmayer'),
+(80, 'Eva', 'Wimmer'),
+(81, 'Birgit', 'Winkelmayer'),
+(82, 'Julia', 'Baschinger'),
+(83, 'Natali', 'Ceylan'),
+(84, 'Felizitas', 'Ertelt'),
+(85, 'Kerstin', 'Jerson'),
+(86, 'Matthias', 'Trummer'),
+(87, 'Birgit', 'Ponath'),
+(88, 'Samuel', 'Hörster'),
+(89, 'Anita', 'Fuhrmann-Klinger'),
+(90, 'Elena', 'Koplin'),
+(91, 'Luisa', 'Leisenheimer'),
+(92, 'Sarah', 'Staudigl'),
+(93, 'Jennifer', 'Vogler'),
+(94, 'Dorothea', 'Vreme')
+;
+
+select * from personen;
+select * from sektionen;
+
+do $$
+declare 
+start date := '2025-01-01';
+ende date := '2030-01-01';
+begin 
+insert into personen_rollen_sektionen (pr_id, pr_p_id, pr_r_id, pr_s_id, von, bis)
+values
+(1, 1, 2, 8, '2025-01-01', '2030-01-01'),
+(2, 2, 2, 8, '2025-01-01', '2030-01-01'),
+(3, 3, 4, 8, '2025-01-01', '2030-01-01'),
+(4, 4, 4, 8, '2025-01-01', '2030-01-01'),
+(5, 5, 2, 9, '2025-01-01', '2030-01-01'),
+(6, 5, 4, 3, '2025-01-01', '2030-01-01'),
+(7, 6, 3, 9, '2025-01-01', '2030-01-01'),
+(8, 7, 4, 9, '2025-01-01', '2030-01-01'),
+(9, 8, 4, 9, '2025-01-01', '2030-01-01'),
+(10, 8, 4, 3, '2025-01-01', '2030-01-01'),
+(11, 9, 4, 9, '2025-01-01', '2030-01-01'),
+(12, 10, 4, 9, '2025-01-01', '2030-01-01'),
+(13, 10, 4, 3, '2025-01-01', '2030-01-01'),
+(14, 11, 4, 9, '2025-01-01', '2030-01-01'),
+(15, 12, 2, 10, '2025-01-01', '2030-01-01'),
+(16, 13, 3, 10, '2025-01-01', '2030-01-01'),
+(17, 70, 2, 4, '2025-01-01', '2030-01-01'),
+(18, 71, 3, 4, start, ende),
+(19, 72, 4, 4, start, ende),
+(20, 73, 4, 4, start, ende),
+(21, 74, 4, 4, start, ende),
+(22, 75, 4, 4, start, ende),
+(23, 76, 4, 4, start, ende),
+(24, 77, 4, 4, start, ende),
+(25, 78, 4, 4, start, ende),
+(26, 79, 4, 4, start, ende),
+(27, 80, 4, 4, start, ende),
+(28, 81, 4, 4, start, ende),
+(29, 70, 2, 5, start, ende),
+(30, 82, 4, 5, start, ende),
+(31, 83, 4, 5, start, ende),
+(32, 84, 4, 5, start, ende),
+(33, 85, 4, 5, start, ende),
+(34, 86, 4, 5, start, ende),
+(35, 87, 2, 6, start, ende),
+(36, 88, 3, 6, start, ende),
+(37, 89, 4, 6, start, ende),
+(38, 90, 4, 6, start, ende),
+(39, 91, 4, 6, start, ende),
+(40, 92, 4, 6, start, ende),
+(41, 93, 4, 6, start, ende),
+(42, 94, 4, 6, start, ende)
+;
+end $$;
+
+drop user if exists ministerium;
+create user ministerium with password '123';
+grant select on all tables in schema public to ministerium;

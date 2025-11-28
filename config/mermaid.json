@@ -1,0 +1,11 @@
+{
+    "htmlLabels": false,
+    "fontSize": 50,
+    "layout": "elk",
+    "elk": {
+        "nodePlacementStrategy": "NETWORK_SIMPLEX"
+    },
+    "flowchart": {
+        "htmlLabels": false
+    }
+}
