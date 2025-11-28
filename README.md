@@ -19,13 +19,21 @@ psql -U yourUser -d yourDB -h yourHost -p port -f schema.sql
 * -f -> Die Datei, die für die Generation der Datenbank `ministerium` benötigt wird (in diesem Fall `schema.sql`)
 
 ## Generation des Organigramms
+Eine .env.example ist im Repo inkludiert, die darstellt, welche Umgebungsvariablen gegeben werden müssen.
+Um es zu verwenden:
+    * .env.example zu .env umbennen
+    * Variablen definieren
+        * PORT zum Port des postgreSQL Servers
+        * HOST zu dem man sich verbindet
+        * DBUSER mit dem User, mit dem man die benötigten Queries ausführt
+        * PASSWD ist das benötigte Passwort für den gegebenen DBUSER
 Im Verzeichnis des Skripts und des Schemas müssen diese zwei Befehle auf der commandline ausgeführt werden:
 ```
 npm install
-node generate.js yourHost port
+node generate.js
 ```
 `npm install` wird alle benötigten Module installieren. 
 
 
-`node generate.js` Generiert eine PNG und SVG Datei der Hierarchie des Bildungsministeriums in der Datenbank. `yourHost` und `port`sollten die gleichen Werte sein, die für die vorherige Verbindung zum PostgreSQL Server benötigt waren.
+`node generate.js` Generiert eine PNG und SVG Datei der Hierarchie des Bildungsministeriums in der Datenbank.
 **Im Fall, dass die SVG Datei die Namen der Nodes mit Image Viewer Software nicht anzeigt, bitte im Webbrowser besichtigen.**
