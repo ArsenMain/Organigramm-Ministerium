@@ -21,12 +21,12 @@ psql -U yourUser -d yourDB -h yourHost -p port -f schema.sql
 ## Generation des Organigramms
 Eine .env.example ist im Repo inkludiert, die darstellt, welche Umgebungsvariablen gegeben werden müssen.
 Um es zu verwenden:
-    * .env.example zu .env umbennen
-    * Variablen definieren
-        * PORT zum Port des postgreSQL Servers
-        * HOST zu dem man sich verbindet
-        * DBUSER mit dem User, mit dem man die benötigten Queries ausführt
-        * PASSWD ist das benötigte Passwort für den gegebenen DBUSER
+* .env.example zu .env umbennen
+* Variablen definieren
+    * PORT zum Port des postgreSQL Servers
+    * HOST zu dem man sich verbindet
+    * DBUSER mit dem User, mit dem man die benötigten Queries ausführt
+    * PASSWD ist das benötigte Passwort für den gegebenen DBUSER
 Im Verzeichnis des Skripts und des Schemas müssen diese zwei Befehle auf der commandline ausgeführt werden:
 ```
 npm install
